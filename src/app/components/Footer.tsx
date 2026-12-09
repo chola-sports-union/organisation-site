@@ -6,9 +6,9 @@ export function Footer() {
   return (
     <footer className="bg-[#05070F] border-t border-white/10 print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand Section */}
-          <div className="col-span-1 md:col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <img 
                 src={logoImage} 
@@ -80,7 +80,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-gray-400">
                 <Mail size={20} className="text-[#FF6B35] mt-0.5 flex-shrink-0" />
-                <a href="mailto:cholafootballclub@gmail.com" className="hover:text-[#FF6B35] transition-colors">cholafootballclub@gmail.com</a>
+                <a href="mailto:cholafootballclub@gmail.com" className="min-w-0 [overflow-wrap:anywhere] hover:text-[#FF6B35] transition-colors">cholafootballclub@gmail.com</a>
               </li>
               <li className="flex items-start gap-3 text-gray-400">
                 <Phone size={20} className="text-[#FF6B35] mt-0.5 flex-shrink-0" />
