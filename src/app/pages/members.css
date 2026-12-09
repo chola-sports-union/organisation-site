@@ -1,0 +1,66 @@
+.member-app{min-height:100vh;background:#f4f2eb;color:#16241e;font-family:system-ui,sans-serif}
+.member-bar{padding:14px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;background:#10251d;color:white}
+.member-bar a,.member-primary,.member-session p,.member-list li{display:flex;align-items:center;gap:10px}
+.member-bar a:first-child{font-weight:800;font-size:20px}.member-bar img{width:40px;height:40px;object-fit:contain}
+.member-bar button,.member-bar a:last-child{font-size:14px}.member-app button,.member-app label{cursor:pointer}
+.member-login,.member-work{max-width:1100px;margin:auto;padding:clamp(24px,5vw,70px) 5vw}
+.member-login{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.member-photo img{width:100%;height:clamp(360px,48vw,550px);object-fit:cover;border-radius:14px}
+.member-app h1{font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.055em;font-weight:750;margin:10px 0}
+.member-app h2{font-size:24px;font-weight:700;margin:22px 0 12px}.member-app h3{font-size:21px;font-weight:700}
+.member-kicker{font-size:12px;font-weight:750;letter-spacing:.14em;color:#456351}
+.member-app small{display:block;color:#526154;font-size:13px}.member-login fieldset{margin:24px 0 16px}.member-login legend{font-weight:700;margin-bottom:6px}
+.member-login label{background:white;border:1px solid #cbd2c7;border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center;margin:6px 0}
+.member-app input{accent-color:#246442}.member-login label:has(:checked){border:2px solid #246442;padding:11px 13px}
+.member-primary,.member-secondary{border-radius:7px;font-weight:650;padding:12px 17px}
+.member-primary{background:#174831;color:white;justify-content:center;margin:12px 0}.member-primary:disabled{opacity:.5;cursor:default}
+.member-secondary{border:1px solid #8e9e90;justify-self:end}.member-work nav{display:flex;gap:20px;border-bottom:1px solid #bfc8ba;margin-top:24px}
+.member-work nav a{padding:12px 0}.member-work nav [aria-current]{border-bottom:3px solid #21603c;font-weight:700}
+.member-session,.member-list{background:white;border:1px solid #d5dacf;border-radius:12px;padding:20px;margin-bottom:12px}
+.member-session{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}.member-session p{font-size:14px;margin-top:5px}
+.member-date{align-self:start;padding:10px 14px;background:#e5eddf;text-align:center;border-radius:7px;font-size:12px;font-weight:700}.member-date strong{display:block;font-size:27px}
+.member-register{grid-column:1/-1;border-top:1px solid #d5dacf;padding-top:18px}.member-register fieldset{margin:12px 0;padding:8px 0;border-bottom:1px solid #e1e5dc}.member-register legend{font-weight:650}.member-register label{display:inline-flex;gap:6px;margin-right:16px;padding:5px 0}
+.member-list li{padding:12px 0}.member-list li+li{border-top:1px solid #e1e5dc}.member-list strong{margin-left:auto}
+.member-app :focus-visible{outline:3px solid #d37016;outline-offset:3px}
+@media(max-width:700px){.member-login{grid-template-columns:1fr}.member-photo{display:none}.member-session{grid-template-columns:auto 1fr}.member-secondary{grid-column:1/-1;justify-self:start}.member-list li{flex-wrap:wrap}}
+
+/* Club palette and responsive member workspace */
+.member-app { background:#f4f5f8; color:#111c33 }
+.member-bar { background:#10192f; border-bottom:3px solid #ff8547 }
+.member-kicker { color:#96501f; letter-spacing:.17em }
+.member-login { max-width:1200px; gap:clamp(24px,6vw,82px) }
+.member-photo { display:block; position:relative; overflow:hidden; border-radius:16px; background:#10192f }
+.member-photo img { border-radius:0 }
+.member-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 40%,#0c142de8) }
+.member-photo div { position:absolute; z-index:1; bottom:28px; left:28px; color:white }
+.member-photo span { font-size:11px; font-weight:750; letter-spacing:.16em; color:#ffc498 }
+.member-photo strong { display:block; font-size:34px; letter-spacing:-.04em }
+.member-login form { margin:28px 0 }
+.member-login .id-label { padding:0; border:0; background:none; font-weight:650 }
+.id-input { width:100%; padding:14px; background:white; border:1px solid #929baa; border-radius:6px; font-size:18px }
+.member-login form .member-primary { width:100% }
+.member-primary { background:#ff894a; color:#14192b }
+.preview-ids { border-top:1px solid #ccd1da; padding-top:18px }
+.preview-ids div { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+.preview-ids button,.bulk-mark { border:1px solid #b4bdca; padding:10px; border-radius:6px; font-size:14px; font-weight:650 }
+.member-work nav [aria-current] { border-color:#f18244 }
+.member-session { border-color:#d3d8e0 }
+.featured-session { background:#15233e; color:white; border-left:5px solid #ff894a }
+.featured-session small { color:#c7d1e2 }
+.member-date { background:#e5eaf2; color:#1b2945 }
+.featured-session .member-date { background:#ff995e; color:#182036 }
+.directions { display:inline-block; padding:10px 0; text-decoration:underline }
+.member-register { color:#15233e; background:white; border-radius:9px; padding:16px }
+.member-register small { color:#475569 }
+.bulk-mark { margin:12px 0; background:#edf1f6 }
+.member-register label { min-height:44px; min-width:90px }
+.member-register input { accent-color:#173356 }
+.member-register [role=status] { font-weight:700 }
+@media(max-width:700px) {
+ .member-photo { display:block }
+ .member-photo img { height:150px; object-position:center 48% }
+ .member-photo div { left:18px; bottom:12px }
+ .member-photo strong { font-size:24px }
+ .member-login { gap:20px }
+ .member-login form { margin:18px 0 }
+}

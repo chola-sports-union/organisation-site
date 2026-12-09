@@ -8,6 +8,7 @@ import { Join } from "./pages/Join";
 import { Contact } from "./pages/Contact";
 import { JerseyOrder } from "./pages/JerseyOrder";
 import { Gallery } from "./pages/Gallery";
+import { Members } from "./pages/Members";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 
@@ -46,6 +47,7 @@ function NotFound() {
 }
 
 export const router = createBrowserRouter([
+  { path: "/members/:screen?", element: <Members /> },
   {
     path: "/",
     element: (
