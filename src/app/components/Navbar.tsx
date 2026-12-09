@@ -45,9 +45,10 @@ export function Navbar() {
     { name: "Programs", path: "/programs" },
     { name: "Order Kit", path: "/order-kit" },
     { name: "Contact", path: "/contact" },
+    { name: "Club Portal", path: "/portal" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path || (path === "/portal" && location.pathname.startsWith("/portal/"));
 
   return (
     <>
@@ -69,7 +70,7 @@ export function Navbar() {
             </Link>
 
             {/* Nav links */}
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4 lg:gap-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}

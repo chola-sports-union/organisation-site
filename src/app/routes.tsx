@@ -8,6 +8,7 @@ import { Join } from "./pages/Join";
 import { Contact } from "./pages/Contact";
 import { JerseyOrder } from "./pages/JerseyOrder";
 import { Gallery } from "./pages/Gallery";
+import { ClubPortal } from "./pages/portal/ClubPortal";
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 
@@ -101,6 +102,14 @@ export const router = createBrowserRouter([
         <Gallery />
       </Layout>
     ),
+  },
+  {
+    path: "/portal",
+    element: <Layout><ClubPortal /></Layout>,
+  },
+  {
+    path: "/portal/preview/:role/:section?",
+    element: <Layout><ClubPortal /></Layout>,
   },
   {
     path: "*",
