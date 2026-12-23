@@ -5,7 +5,7 @@ This specification documents the current behavior of the Athlete Application / R
 ---
 
 ## Purpose
-The Registration feature allows prospective athletes (or their parents/guardians) to apply for training programs at Chola FC. It intakes personal details, contact details, program selections, and transitions to a success state on submission.
+The Registration feature allows prospective athletes (or their parents/guardians) to apply for training programs at Chola FC. It intakes personal details, contact details, program selections, and transitions to a success state only when the configured registration backend accepts the submission. The local fallback endpoint returns an unavailable error until a replacement backend is configured.
 
 ---
 
@@ -42,7 +42,7 @@ The registration form **MAY** collect supplementary details:
 *   Statement of Purpose (Why they want to join Chola FC)
 
 ### Requirement: Form Submission Transition
-*   **WHEN** the user submits the form with all required fields filled,
+*   **WHEN** the user submits the form with all required fields filled and the registration backend accepts the submission,
 *   **THEN** the form **SHALL** be hidden, and a success view displaying "Registration Submitted!" **SHALL** be displayed.
 *   **AND** the success view **SHALL** offer a "Submit Another Registration" option to reset the form.
 
@@ -52,7 +52,7 @@ The registration form **MAY** collect supplementary details:
 
 ### Scenario: Successful Submission
 *   **GIVEN** a user is on the Join page and the registration form is visible
-*   **WHEN** they fill all required inputs (First Name, Last Name, Date of Birth, Gender, Email, Phone, Address, Program, and Experience) and submit
+*   **WHEN** they fill all required inputs (First Name, Last Name, Date of Birth, Gender, Email, Phone, Address, Program, and Experience) and submit successfully to the configured backend
 *   **THEN** the form transitions to the success view:
     *   Hides the input fields.
     *   Shows a checkmark with the success confirmation.
