@@ -8,7 +8,7 @@ Welcome to the official web application for **Chola FC**—India's premier sport
 
 *   **Responsive Landing Page**: Highlights club statistics, testimonials, programs, and core vision.
 *   **Structured Programs**: Visual breakdown of training paths (Junior Development, Youth Elite, Professional Track), pricing packages, and weekly schedules.
-*   **Athlete Application**: Interactive online registration portal for new students.
+*   **Athlete Application**: Interactive registration form for new students (submission requires a configured registration backend).
 *   **About the Club**: Mission, vision, core values, achievements, and background of the coaching staff.
 *   **Contact & FAQs**: FAQ accordions, business contact details, and location maps.
 
@@ -80,6 +80,10 @@ npm run dev
 ```
 
 The application will be accessible at `http://localhost:5173`.
+
+### Registration backend
+
+The Join form uses `VITE_API_URL` as the complete registration endpoint URL. If no replacement backend is configured, the built-in registration endpoint returns a clear unavailable response rather than reporting an unsaved application as successful.
 
 ### Production Build
 
