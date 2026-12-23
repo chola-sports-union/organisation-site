@@ -5,7 +5,7 @@ This specification documents the current behavior of the Athlete Application / R
 ---
 
 ## Purpose
-The Registration feature allows prospective athletes (or their parents/guardians) to apply for training programs at Chola FC. It intakes personal details, contact details, program selections, and transitions to a success state only when the configured registration backend accepts the submission. The local fallback endpoint returns an unavailable error until a replacement backend is configured.
+The Registration feature allows prospective athletes (or their parents/guardians) to apply for training programs at Chola FC. It intakes personal details, contact details, program selections, and transitions to a success state only when the configured registration backend accepts the submission. If no registration backend is configured, the frontend displays an unavailable error without sending a request.
 
 ---
 

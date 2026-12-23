@@ -6,6 +6,7 @@ import { Label } from "../components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { Textarea } from "../components/ui/textarea";
 import { SEO } from "../components/SEO";
+import { ENV } from "../config/env";
 
 interface FormData {
   firstName: string;
@@ -25,7 +26,7 @@ interface FormData {
 }
 
 interface SuccessResult {
-  crmRecordId: string;
+  registrationId: string;
 }
 
 export function Join() {
@@ -95,10 +96,15 @@ export function Join() {
 
     if (!validate()) return;
 
+    const apiUrl = ENV.API_URL;
+    if (!apiUrl) {
+      setError("Online registration is temporarily unavailable. Please contact Chola FC to register.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || "/api/v1/registrations";
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -127,7 +133,7 @@ export function Join() {
         return;
       }
 
-      setSuccess({ crmRecordId: data.crmRecordId });
+      setSuccess({ registrationId: data.registrationId });
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -174,9 +180,9 @@ export function Join() {
               <CheckCircle className="text-white" size={40} />
             </div>
             <h2 className="text-4xl font-bold text-white mb-4">Registration Submitted!</h2>
-            {success.crmRecordId && (
+            {success.registrationId && (
               <p className="text-[#FFB800] text-lg font-mono mb-4">
-                Registration ID: {success.crmRecordId}
+                Registration ID: {success.registrationId}
               </p>
             )}
             <p className="text-gray-300 text-lg mb-8">

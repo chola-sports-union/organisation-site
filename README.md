@@ -83,7 +83,7 @@ The application will be accessible at `http://localhost:5173`.
 
 ### Registration backend
 
-The Join form uses `VITE_API_URL` as the complete registration endpoint URL. If no replacement backend is configured, the built-in registration endpoint returns a clear unavailable response rather than reporting an unsaved application as successful.
+The Join form uses `VITE_API_URL` as the complete registration endpoint URL. If no registration backend is configured, the form displays an unavailable message without sending a request. Registration APIs will live in the separate sports-engine backend.
 
 ### Production Build
 
