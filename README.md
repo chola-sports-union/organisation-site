@@ -2,6 +2,11 @@
 
 Welcome to the official web application for **Chola FC**—India's premier sports development and football academy based in Chennai, India. Inspired by the excellence and legacy of the Chola dynasty, this application provides potential trainees, parents, and partners with an interactive, responsive platform to explore programs, learn about the club, contact officials, and apply to join.
 
+## Contributor documentation
+
+- [Contribution guidelines](.github/CONTRIBUTING.md)
+- [Development guidelines](docs/development-guidelines.md)
+
 ---
 
 ## 🚀 Key Features
@@ -92,12 +97,6 @@ To build the project for production, run:
 npm run build
 ```
 The compiled, production-ready static assets will be outputted to the `dist` directory.
-
----
-
-## Contributing
-
-Before starting development, read the [contribution workflow](.github/CONTRIBUTING.md) and [frontend coding and design guidelines](docs/development-guidelines.md). Use the GitHub [issue templates](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md). Changes require the code owner's review before merging.
 
 ---
 
