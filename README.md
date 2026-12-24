@@ -2,7 +2,10 @@
 
 Welcome to the official web application for **Chola FC**—India's premier sports development and football academy based in Chennai, India. Inspired by the excellence and legacy of the Chola dynasty, this application provides potential trainees, parents, and partners with an interactive, responsive platform to explore programs, learn about the club, contact officials, and apply to join.
 
-**For contributors:** [Contribution guidelines](.github/CONTRIBUTING.md) · [Development guidelines](docs/development-guidelines.md)
+## Contributor documentation
+
+- [Contribution guidelines](.github/CONTRIBUTING.md)
+- [Development guidelines](docs/development-guidelines.md)
 
 ---
 
