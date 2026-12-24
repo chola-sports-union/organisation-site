@@ -95,6 +95,12 @@ The compiled, production-ready static assets will be outputted to the `dist` dir
 
 ---
 
+## Contributing
+
+Before starting development, read the [contribution workflow](CONTRIBUTING.md) and [frontend coding and design guidelines](guidelines/Guidelines.md). Use the GitHub [issue templates](.github/ISSUE_TEMPLATE/) and [pull request template](.github/PULL_REQUEST_TEMPLATE.md). Changes require the code owner's review before merging.
+
+---
+
 ## 📄 License
 
 This project includes components and dependencies from [shadcn/ui](https://ui.shadcn.com/) used under the [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md). All photography assets are sourced from [Unsplash](https://unsplash.com) under their standard license.

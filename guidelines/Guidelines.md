@@ -1,61 +1,55 @@
-**Add your own guidelines here**
-<!--
+# Chola FC Frontend Coding and Design Guidelines
 
-System Guidelines
+These rules supplement [CONTRIBUTING.md](../CONTRIBUTING.md) and apply to human and AI-assisted changes.
 
-Use this file to provide the AI with rules and guidelines you want it to follow.
-This template outlines a few examples of things you can add. You can add your own sections and format it to suit your needs
+## 1. Architecture and code quality
 
-TIP: More context isn't always better. It can confuse the LLM. Try and add the most important rules you need
+- Use the existing React, TypeScript, Vite, Tailwind and component architecture. Keep routes in `src/app/routes.tsx`, pages in `src/app/pages/`, shared components in `src/app/components/`, and design styles in `src/styles/`.
+- Place feature-specific components and helpers together where practical. Use shared UI primitives in `src/app/components/ui/` rather than duplicating them.
+- Keep responsibilities focused: separate calculations, validation and network logic from complex presentation when useful. Prefer simple functions and clear control flow over over-engineering.
+- Use explicit types for props, API data and business logic. Avoid `any`, unnecessary assertions and duplicate state; derive values when possible. Validate external data rather than assuming it is trustworthy.
+- Remove unused imports, variables, unreachable code and temporary debug logs. Write comments for non-obvious decisions, not for obvious syntax.
+- Use consistent existing formatting and import conventions. Add dependencies only when justified and approved; update the lockfile with dependency changes.
+- Do not refactor unrelated files or rename existing components merely to satisfy new naming rules. Document necessary architectural changes and obtain approval first.
 
-# General guidelines
+## 2. Naming
 
-Any general rules you want the AI to follow.
-For example:
+| Element | Convention | Example |
+| --- | --- | --- |
+| React component/page and its file | PascalCase | `PlayerFeeCalculator.tsx` |
+| Variables/functions | camelCase | `totalAmount`, `calculatePlayerFee()` |
+| Booleans | Meaningful predicate | `isLoading`, `hasError`, `canSubmit` |
+| Shared constants | UPPER_SNAKE_CASE | `BASE_FEE` |
+| Custom hooks | `use` + PascalCase meaning | `usePlayerFee()` |
+| Interfaces and types | PascalCase | `PlayerFeeProps` |
+| Feature folders | kebab-case | `player-fee-calculator/` |
+| Asset filenames | descriptive kebab-case | `training-session.webp` |
 
-* Only use absolute positioning when necessary. Opt for responsive and well structured layouts that use flexbox and grid by default
-* Refactor code as you go to keep code clean
-* Keep file sizes small and put helper functions and components in their own files.
+Prefer meaningful names over abbreviations. Preserve existing naming in third-party/shared UI primitives and follow surrounding patterns. Do not rename files gratuitously.
 
---------------
+## 3. UI and brand consistency
 
-# Design system guidelines
-Rules for how the AI should make generations look like your company's design system
+- Preserve Chola FC's current brand, typography, theme colours and visual identity. Reuse existing design tokens and components before adding new styles.
+- Prefer responsive flex/grid layouts and existing Tailwind utilities. Use absolute positioning only with a clear need.
+- Keep layout, spacing, alignment, typography, buttons and cards consistent with the surrounding site. Use one clear primary action per relevant section.
+- Verify mobile, tablet and desktop widths; avoid horizontal overflow, clipped content and layout shifts. Test the smallest practical viewport and larger desktop screens.
+- Provide semantic headings, visible keyboard focus, accessible names for controls, labels for form fields, meaningful error messages, sufficient contrast and appropriate alternate text.
+- Preserve navigation, footer, existing page layout and shared design components unless the task specifically authorizes change. Show before/after screenshots for visual changes.
+- Optimize image and asset sizes; avoid unnecessary animation and excessive re-renders. Respect reduced-motion preferences where appropriate.
 
-Additionally, if you select a design system to use in the prompt box, you can reference
-your design system's components, tokens, variables and components.
-For example:
+## 4. Forms, integrations and security
 
-* Use a base font-size of 14px
-* Date formats should always be in the format “Jun 10”
-* The bottom toolbar should only ever have a maximum of 4 items
-* Never use the floating action button with the bottom toolbar
-* Chips should always come in sets of 3 or more
-* Don't use a dropdown if there are 2 or fewer options
+- Handle loading, success, empty and error states honestly. Prevent accidental duplicate submissions when applicable. Never report success when data was not accepted.
+- Preserve existing API payloads, response contracts and integration behavior unless a change is explicitly agreed and documented.
+- Do not change jersey pricing, fee rules, payment/UPI information, production webhook destinations or Google Sheets integration without maintainer approval. Keep public calculator base fees non-editable in the UI when required; authoritative prices and payment validation must eventually be enforced server-side.
+- Keep backend services and sensitive persistence in the separate backend repository. Do not embed private credentials or privileged logic in the frontend.
+- Environment variables prefixed with `VITE_` are public in the built client. Never put secrets in them or in the repository. Do not store or log sensitive player or payment information unnecessarily.
+- Never submit test data to production systems without permission. Use mock/test endpoints and anonymized screenshots.
 
-You can also create sub sections and add more specific details
-For example:
+## 5. AI-assisted development
 
+AI tools are permitted, but the contributor remains responsible for every line. Review the diff, understand the behavior, test results, verify dependencies and remove generated dead code. Do not share secrets or actual player information with AI tools. Do not use AI to circumvent the review or project constraints.
 
-## Button
-The Button component is a fundamental interactive element in our design system, designed to trigger actions or navigate
-users through the application. It provides visual feedback and clear affordances to enhance user experience.
+## 6. Definition of done
 
-### Usage
-Buttons should be used for important actions that users need to take, such as form submissions, confirming choices,
-or initiating processes. They communicate interactivity and should have clear, action-oriented labels.
-
-### Variants
-* Primary Button
-  * Purpose : Used for the main action in a section or page
-  * Visual Style : Bold, filled with the primary brand color
-  * Usage : One primary button per section to guide users toward the most important action
-* Secondary Button
-  * Purpose : Used for alternative or supporting actions
-  * Visual Style : Outlined with the primary color, transparent background
-  * Usage : Can appear alongside a primary button for less important actions
-* Tertiary Button
-  * Purpose : Used for the least important actions
-  * Visual Style : Text-only with no border, using primary color
-  * Usage : For actions that should be available but not emphasized
--->
+The issue's acceptance criteria are met, the diff is focused, relevant checks pass, visual and functional behavior is verified, documentation is current, no sensitive information is exposed, and the maintainer has approved the PR.
