@@ -5,7 +5,7 @@ Thank you for contributing to the Chola FC public website. These standards apply
 ## 1. Before starting
 
 - Work on an assigned GitHub issue. For a new feature or bug, use the appropriate issue template and agree on the scope and acceptance criteria with the maintainer.
-- Read [the coding and design guidelines](guidelines/Guidelines.md) and follow existing architecture. For substantial changes, agree on the design first and use the repository's OpenSpec process where appropriate.
+- Read [the coding and design guidelines](../docs/development-guidelines.md) and follow existing architecture. For substantial changes, agree on the design first and use the repository's OpenSpec process where appropriate.
 - This repository is a public frontend. Player registration, authentication, attendance and persistent application data belong in the separate `sports-engine` backend. Do not introduce serverless backend code here without approval.
 - Never commit secrets, real player data or production credentials. Public issues, PRs and screenshots must not expose personal information.
 
@@ -64,7 +64,7 @@ Keep commits focused. Review `git diff` and `git status` before committing. PR t
 
 ## 5. Code and UI quality
 
-The [coding and design guidelines](guidelines/Guidelines.md) cover naming, TypeScript, components, responsive UI, accessibility, privacy, error handling and AI-assisted changes. Follow them for every change. Do not rewrite unrelated code or modify shared navigation, pricing, payment details, integrations, or dependencies without prior agreement.
+The [coding and design guidelines](../docs/development-guidelines.md) cover naming, TypeScript, components, responsive UI, accessibility, privacy, error handling and AI-assisted changes. Follow them for every change. Do not rewrite unrelated code or modify shared navigation, pricing, payment details, integrations, or dependencies without prior agreement.
 
 ## 6. Testing and PR submission
 
@@ -72,7 +72,7 @@ The [coding and design guidelines](guidelines/Guidelines.md) cover naming, TypeS
 - For UI changes, verify mobile, tablet and desktop layouts and relevant keyboard interactions; add before/after screenshots using test data.
 - Exercise the affected happy path, invalid input, error/empty states and relevant existing features. For pure documentation, check links and examples.
 - If a check cannot be run, disclose it and explain why. Do not mark checks as passed without actually running them.
-- Link the assigned issue, explain the impact and any limitations, and fill out the [pull request template](.github/PULL_REQUEST_TEMPLATE.md). Keep PRs small, focused and reviewable.
+- Link the assigned issue, explain the impact and any limitations, and fill out the [pull request template](PULL_REQUEST_TEMPLATE.md). Keep PRs small, focused and reviewable.
 - Push to your feature branch and open a PR targeting `main`:
 
 ```sh

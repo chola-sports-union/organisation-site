@@ -1,6 +1,6 @@
 # Chola FC Frontend Coding and Design Guidelines
 
-These rules supplement [CONTRIBUTING.md](../CONTRIBUTING.md) and apply to human and AI-assisted changes.
+These rules supplement [CONTRIBUTING.md](../.github/CONTRIBUTING.md) and apply to human and AI-assisted changes.
 
 ## 1. Architecture and code quality
 
